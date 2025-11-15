@@ -1,0 +1,64 @@
+    <!-- Footer -->
+    <footer class="mt-20 py-12 border-t border-gray-800/50">
+        <div class="container mx-auto px-4 lg:px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-10 h-10 bg-gradient-to-br from-red-600 to-red-700 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-film text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="text-xl font-bold gradient-text">MovieHub</div>
+                            <div class="text-xs text-gray-500">Premium Entertainment</div>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed">Your ultimate destination for movies. Discover, watch, and download your favorite films in stunning quality.</p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-white">Quick Links</h4>
+                    <ul class="space-y-2.5">
+                        <li><a href="/" class="text-gray-400 hover:text-red-500 transition-colors flex items-center group">
+                            <i class="fas fa-home text-xs mr-2 group-hover:translate-x-1 transition-transform"></i>Home
+                        </a></li>
+                        <% if (typeof categories !== 'undefined' && categories.length > 0) { %>
+                            <% categories.slice(0, 5).forEach(category => { %>
+                                <li><a href="/category/<%= encodeURIComponent(category) %>" class="text-gray-400 hover:text-red-500 transition-colors flex items-center group">
+                                    <i class="fas fa-chevron-right text-xs mr-2 opacity-0 group-hover:opacity-100 transition-opacity"></i><%= category %>
+                                </a></li>
+                            <% }); %>
+                        <% } %>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-lg font-bold mb-4 text-white">Connect</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 glass-effect rounded-lg flex items-center justify-center hover:bg-red-600/20 transition-all group">
+                            <i class="fab fa-facebook-f text-gray-400 group-hover:text-red-500"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 glass-effect rounded-lg flex items-center justify-center hover:bg-red-600/20 transition-all group">
+                            <i class="fab fa-twitter text-gray-400 group-hover:text-red-500"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 glass-effect rounded-lg flex items-center justify-center hover:bg-red-600/20 transition-all group">
+                            <i class="fab fa-instagram text-gray-400 group-hover:text-red-500"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 glass-effect rounded-lg flex items-center justify-center hover:bg-red-600/20 transition-all group">
+                            <i class="fab fa-youtube text-gray-400 group-hover:text-red-500"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="pt-8 border-t border-gray-800/50">
+                <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                    <p class="text-gray-500 text-sm">&copy; 2025 MovieHub. All rights reserved.</p>
+                    <div class="flex space-x-6 text-sm">
+                        <a href="#" class="text-gray-500 hover:text-red-500 transition-colors">Privacy Policy</a>
+                        <a href="#" class="text-gray-500 hover:text-red-500 transition-colors">Terms of Service</a>
+                        <a href="#" class="text-gray-500 hover:text-red-500 transition-colors">Contact</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

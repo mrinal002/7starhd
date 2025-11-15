@@ -1,0 +1,185 @@
+<%- include('partials/header', { title: 'Home', categories, genres }) %>
+
+    <main class="container mx-auto px-4 lg:px-6 py-10">
+        <!-- Hero Section with Featured Movies Carousel -->
+        <% if (featuredMovies && featuredMovies.length > 0) { %>
+        <section class="mb-16 fade-in">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h2 class="section-title text-4xl font-bold mb-2 flex items-center">
+                        <i class="fas fa-star text-yellow-400 mr-3"></i>
+                        <span class="gradient-text">Featured Movies</span>
+                    </h2>
+                    <p class="text-gray-400 text-sm">Handpicked selections for you</p>
+                </div>
+            </div>
+            <div class="splide" id="featured-carousel">
+                <div class="splide__track">
+                    <ul class="splide__list">
+                        <% featuredMovies.forEach(movie => { %>
+                        <li class="splide__slide">
+                            <a href="<%= generateMovieUrl(movie) %>" class="block group">
+                                <div class="relative rounded-2xl overflow-hidden shadow-2xl transform transition-all duration-500 group-hover:scale-105">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent z-10"></div>
+                                    <img 
+                                        src="<%= movie.imageUrl || '/placeholder.jpg' %>" 
+                                        alt="<%= movie.title %>"
+                                        class="w-full h-[500px] object-cover"
+                                        onerror="this.onerror=null; this.src='/placeholder.jpg';"
+                                    >
+                                    <div class="absolute bottom-0 left-0 right-0 p-8 z-20">
+                                        <h3 class="text-3xl font-bold mb-3 group-hover:text-red-500 transition-colors"><%= movie.title %></h3>
+                                        <% if (movie.genres && movie.genres.length > 0) { %>
+                                        <div class="flex flex-wrap gap-2 mb-3">
+                                            <% movie.genres.slice(0, 3).forEach(genre => { %>
+                                            <span class="px-3 py-1 bg-red-600/80 backdrop-blur-sm text-xs font-semibold rounded-full"><%= genre %></span>
+                                            <% }); %>
+                                        </div>
+                                        <% } %>
+                                        <div class="flex flex-wrap items-center gap-3 mb-3 text-sm">
+                                            <% if (movie.language && movie.language.length > 0) { %>
+                                            <div class="flex items-center gap-1.5 text-white">
+                                                <i class="fas fa-language text-red-500"></i>
+                                                <span><%= movie.language.slice(0, 2).join(', ') %></span>
+                                            </div>
+                                            <% } %>
+                                            <% if (movie.starring && movie.starring.length > 0) { %>
+                                            <div class="flex items-center gap-1.5 text-white">
+                                                <i class="fas fa-star text-red-500"></i>
+                                                <span><%= movie.starring.slice(0, 2).join(', ') %></span>
+                                            </div>
+                                            <% } %>
+                                        </div>
+                                        <div class="flex items-center space-x-2 text-sm text-gray-300">
+                                            <i class="fas fa-play-circle text-red-500"></i>
+                                            <span>Watch Now</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </li>
+                        <% }); %>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        <% } %>
+
+        <!-- Latest Movies Grid -->
+        <section class="fade-in">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h2 class="section-title text-4xl font-bold mb-2 flex items-center">
+                        <i class="fas fa-fire text-red-500 mr-3"></i>
+                        <span class="gradient-text">Latest Movies</span>
+                    </h2>
+                    <p class="text-gray-400 text-sm">Recently added to our collection</p>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+                <% movies.forEach((movie, index) => { %>
+                <a href="<%= generateMovieUrl(movie) %>" class="movie-card block fade-in" style="--delay: <%= index * 0.05 %>s; animation-delay: var(--delay);">
+                    <div class="glass-effect rounded-xl overflow-hidden h-full">
+                        <div class="relative overflow-hidden">
+                            <img 
+                                src="<%= movie.imageUrl || '/placeholder.jpg' %>" 
+                                alt="<%= movie.title %>"
+                                class="movie-image w-full"
+                                onerror="this.onerror=null; this.src='/placeholder.jpg';"
+                            >
+                            <div class="movie-info">
+                                <h3 class="font-bold text-sm mb-2 line-clamp-2 text-white">
+                                    <%= movie.title %>
+                                </h3>
+                                <% if (movie.genres && movie.genres.length > 0) { %>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <% movie.genres.slice(0, 2).forEach(genre => { %>
+                                    <span class="px-2 py-0.5 bg-red-600/80 backdrop-blur-sm text-xs rounded-full font-medium"><%= genre %></span>
+                                    <% }); %>
+                                </div>
+                                <% } %>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold text-sm mb-2 line-clamp-2 group-hover:text-red-500 transition-colors">
+                                <%= movie.title %>
+                            </h3>
+                            <% if (movie.genres && movie.genres.length > 0) { %>
+                            <div class="flex flex-wrap gap-1.5 mb-2">
+                                <% movie.genres.slice(0, 2).forEach(genre => { %>
+                                <span class="px-2 py-0.5 bg-gray-700/50 text-xs rounded-full text-gray-300"><%= genre %></span>
+                                <% }); %>
+                            </div>
+                            <% } %>
+                            <% if (movie.language && movie.language.length > 0) { %>
+                            <div class="mb-2">
+                                <div class="flex items-center gap-1 text-xs text-gray-400">
+                                    <i class="fas fa-language text-red-500"></i>
+                                    <span class="line-clamp-1"><%= movie.language.slice(0, 2).join(', ') %></span>
+                                </div>
+                            </div>
+                            <% } %>
+                            <% if (movie.starring && movie.starring.length > 0) { %>
+                            <div>
+                                <div class="flex items-center gap-1 text-xs text-gray-400">
+                                    <i class="fas fa-star text-red-500"></i>
+                                    <span class="line-clamp-1"><%= movie.starring.slice(0, 2).join(', ') %></span>
+                                </div>
+                            </div>
+                            <% } %>
+                        </div>
+                    </div>
+                </a>
+                <% }); %>
+            </div>
+        </section>
+
+        <!-- Pagination -->
+        <% if (totalPages > 1) { %>
+        <div class="mt-12 flex justify-center items-center gap-3">
+            <% if (currentPage > 1) { %>
+            <a href="?page=<%= currentPage - 1 %>" class="pagination-btn px-6 py-2.5 glass-effect hover:bg-red-600/20 rounded-xl transition-all font-medium">
+                <i class="fas fa-chevron-left mr-2"></i> Previous
+            </a>
+            <% } %>
+            
+            <% for (let i = Math.max(1, currentPage - 2); i <= Math.min(totalPages, currentPage + 2); i++) { %>
+            <a href="?page=<%= i %>" class="pagination-btn px-5 py-2.5 <%= i === currentPage ? 'btn-primary text-white' : 'glass-effect hover:bg-red-600/20' %> rounded-xl transition-all font-semibold min-w-[44px] text-center">
+                <%= i %>
+            </a>
+            <% } %>
+            
+            <% if (currentPage < totalPages) { %>
+            <a href="?page=<%= currentPage + 1 %>" class="pagination-btn px-6 py-2.5 glass-effect hover:bg-red-600/20 rounded-xl transition-all font-medium">
+                Next <i class="fas fa-chevron-right ml-2"></i>
+            </a>
+            <% } %>
+        </div>
+        <% } %>
+    </main>
+
+<%- include('partials/footer', { categories, genres }) %>
+
+<script>
+    // Initialize Splide carousel
+    document.addEventListener('DOMContentLoaded', function() {
+        const splide = new Splide('#featured-carousel', {
+            type: 'loop',
+            perPage: 4,
+            perMove: 1,
+            gap: '1.5rem',
+            autoplay: true,
+            interval: 4000,
+            pauseOnHover: true,
+            arrows: true,
+            pagination: true,
+            breakpoints: {
+                1400: { perPage: 3 },
+                1024: { perPage: 3, gap: '1rem' },
+                768: { perPage: 2, gap: '1rem' },
+                640: { perPage: 1 }
+            }
+        });
+        splide.mount();
+    });
+</script>

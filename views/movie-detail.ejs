@@ -1,0 +1,428 @@
+<%- include('partials/header', { title: movie.title, categories, genres }) %>
+
+    <main class="container mx-auto px-4 lg:px-6 py-10">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 mb-16 fade-in">
+            <!-- Movie Poster -->
+            <div class="lg:col-span-1">
+                <div class="sticky top-24">
+                    <div class="relative group">
+                        <div class="absolute inset-0 bg-gradient-to-br from-red-600/20 to-transparent rounded-2xl blur-xl group-hover:blur-2xl transition-all"></div>
+                        <img 
+                            src="<%= movie.imageUrl || '/placeholder.jpg' %>" 
+                            alt="<%= movie.title %>"
+                            class="w-full rounded-2xl shadow-2xl relative z-10 transform group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.onerror=null; this.src='/placeholder.jpg';"
+                        >
+                    </div>
+                </div>
+            </div>
+
+            <!-- Movie Info -->
+            <div class="lg:col-span-2">
+                <h1 class="text-5xl font-bold mb-4 gradient-text"><%= movie.title %> -<% if (movie.language && movie.language.length > 0) { %> <% movie.language.forEach(language => { %> <%= language %> <% }); %> <% } %> <% if (movie.genres && movie.genres.length > 0) { %> <% movie.genres.forEach(genre => { %> <%= genre %> <% }); %> <% } %> | Full Movie Download</h1>
+                
+                <!-- Language and Starring Info Bar -->
+                <div class="flex flex-wrap items-center gap-4 mb-6 text-sm">
+                    <% if (movie.language && movie.language.length > 0) { %>
+                    <div class="flex items-center gap-2 px-4 py-2 bg-red-600/20 rounded-lg border border-red-600/30">
+                        <i class="fas fa-language text-red-500"></i>
+                        <span class="font-medium text-white"><%= movie.language.join(', ') %></span>
+                    </div>
+                    <% } %>
+                    <% if (movie.starring && movie.starring.length > 0) { %>
+                    <div class="flex items-center gap-2 px-4 py-2 bg-red-600/20 rounded-lg border border-red-600/30">
+                        <i class="fas fa-star text-red-500"></i>
+                        <span class="font-medium text-white"><%= movie.starring.slice(0, 3).join(', ') %><% if (movie.starring.length > 3) { %>...<% } %></span>
+                    </div>
+                    <% } %>
+                </div>
+
+                <div class="mb-8 glass-effect rounded-2xl p-6">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-align-left text-red-500 mr-3"></i>
+                    </h2>
+                    <p class="text-gray-300 leading-relaxed text-lg">
+                        MoviesHUB presents <%= movie.title %> — a gripping <% movie.language.forEach(language => { %> <%= language %> <% }); %> <% movie.genres.forEach(genre => { %> <%= genre %> <% }); %> film starring <% if (movie.starring && movie.starring.length > 0) { %> <% movie.starring.forEach(starring => { %> <%= starring %> <% }); %> <% } %>.
+
+                        Set in the breathtaking yet mysterious region connected to the storyline, this movie falls under the <% if (movie.category && movie.category.length > 0) { %> <% movie.category.forEach(category => { %> <%= category %> <% }); %> <% } %> category. The plot follows a compelling journey filled with suspense, emotion, and cinematic depth.
+                        
+                        <%= movie.title %> blends atmospheric tension, strong performances, and engaging storytelling — making it one of the most anticipated films in its category.
+                        
+                    </p>
+                </div>              
+                <% if (movie.description) { %>
+                <div class="mb-8 glass-effect rounded-2xl p-6">
+                    <h2 class="text-2xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-align-left text-red-500 mr-3"></i>
+                        <span>Synopsis</span>
+                    </h2>
+                    <p class="text-gray-300 leading-relaxed text-lg"><%= movie.description %></p>
+                </div>
+                <% } %>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+                    <% if (movie.genres && movie.genres.length > 0) { %>
+                    <div class="glass-effect rounded-xl p-5">
+                        <h3 class="text-lg font-bold mb-4 flex items-center text-red-500">
+                            <i class="fas fa-tags mr-2"></i>Genres
+                        </h3>
+                        <div class="flex flex-wrap gap-2">
+                            <% movie.genres.forEach(genre => { %>
+                            <a href="/genre/<%= encodeURIComponent(genre) %>" class="px-4 py-2 bg-red-600/20 hover:bg-red-600 rounded-lg transition-all font-medium text-sm border border-red-600/30 hover:border-red-600">
+                                <%= genre %>
+                            </a>
+                            <% }); %>
+                        </div>
+                    </div>
+                    <% } %>
+
+                    <% if (movie.language && movie.language.length > 0) { %>
+                    <div class="glass-effect rounded-xl p-5">
+                        <h3 class="text-lg font-bold mb-4 flex items-center text-red-500">
+                            <i class="fas fa-language mr-2"></i>Language
+                        </h3>
+                        <div class="flex flex-wrap gap-2">
+                            <% movie.language.forEach(lang => { %>
+                            <a href="<%= generateLanguageUrl(lang) %>" class="px-4 py-2 bg-red-600/20 hover:bg-red-600 rounded-lg transition-all font-medium text-sm border border-red-600/30 hover:border-red-600">
+                                <%= lang %>
+                            </a>
+                            <% }); %>
+                        </div>
+                    </div>
+                    <% } %>
+
+                    <% if (movie.category && movie.category.length > 0) { %>
+                    <div class="glass-effect rounded-xl p-5">
+                        <h3 class="text-lg font-bold mb-4 flex items-center text-red-500">
+                            <i class="fas fa-folder mr-2"></i>Category
+                        </h3>
+                        <div class="flex flex-wrap gap-2">
+                            <% movie.category.forEach(cat => { %>
+                            <a href="/category/<%= encodeURIComponent(cat) %>" class="px-4 py-2 bg-red-600/20 hover:bg-red-600 rounded-lg transition-all font-medium text-sm border border-red-600/30 hover:border-red-600">
+                                <%= cat %>
+                            </a>
+                            <% }); %>
+                        </div>
+                    </div>
+                    <% } %>
+
+                    <% if (movie.starring && movie.starring.length > 0) { %>
+                    <div class="glass-effect rounded-xl p-5">
+                        <h3 class="text-lg font-bold mb-4 flex items-center text-red-500">
+                            <i class="fas fa-star mr-2"></i>Starring
+                        </h3>
+                        <div class="flex flex-wrap gap-2">
+                            <% movie.starring.forEach(star => { %>
+                            <a href="<%= generateStarringUrl(star) %>" class="px-4 py-2 bg-red-600/20 hover:bg-red-600 rounded-lg transition-all font-medium text-sm border border-red-600/30 hover:border-red-600">
+                                <%= star %>
+                            </a>
+                            <% }); %>
+                        </div>
+                    </div>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Download Links -->
+        <% const allDownloadLinks = (movie.downloadLinks || []).concat(movie.downloadLinks1 || []); %>
+        <% if (allDownloadLinks.length > 0) { %>
+        <div class="mb-16 fade-in">
+            <h2 class="section-title text-4xl font-bold mb-8 flex items-center">
+                <i class="fas fa-download text-red-500 mr-3"></i>
+                <span class="gradient-text">Download Links</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <% allDownloadLinks.forEach(link => { %>
+                <a 
+                    href="<%= link.link %>" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="download-link-card block p-5 rounded-xl transition-all group"
+                >
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <span class="font-semibold text-sm block mb-1 group-hover:text-red-500 transition-colors"><%= link.name %></span>
+                        </div>
+                        <i class="fas fa-external-link-alt text-red-500 ml-3 transform group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </a>
+                <% }); %>
+            </div>
+        </div>
+        <% } %>
+        <!-- Video Player Section -->
+        <div id="videoPlayerSection" class="mb-16 fade-in">
+            <div class="player-wrapper">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <h2 class="section-title text-3xl font-bold mb-2 flex items-center">
+                            <i class="fas fa-play-circle text-red-500 mr-3 text-4xl"></i>
+                            <span class="gradient-text">Watch Now</span>
+                        </h2>
+                        <p class="text-gray-400 text-sm ml-12">Stream in high quality</p>
+                    </div>
+                    <div class="flex items-center space-x-2 px-4 py-2 bg-red-600/20 rounded-lg border border-red-600/30">
+                        <i class="fas fa-hd text-red-500"></i>
+                        <span class="text-sm font-semibold text-red-400">HD Quality</span>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="player-loading" id="playerLoading">
+                        <div class="text-center">
+                            <div class="loading-spinner mx-auto mb-4"></div>
+                            <p class="text-white font-medium">Loading player...</p>
+                        </div>
+                    </div>
+                    <div id="IndStreamPlayer" class="iframe-container"></div>
+                </div>
+            </div>
+        </div>
+        <!-- Related Movies -->
+        <% if (relatedMovies && relatedMovies.length > 0) { %>
+        <div class="fade-in">
+            <h2 class="section-title text-4xl font-bold mb-8 flex items-center">
+                <i class="fas fa-film text-red-500 mr-3"></i>
+                <span class="gradient-text">Related Movies</span>
+            </h2>
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+                <% relatedMovies.forEach(relatedMovie => { %>
+                <a href="<%= generateMovieUrl(relatedMovie) %>" class="movie-card block">
+                    <div class="glass-effect rounded-xl overflow-hidden h-full">
+                        <div class="relative overflow-hidden">
+                            <img 
+                                src="<%= relatedMovie.imageUrl || '/placeholder.jpg' %>" 
+                                alt="<%= relatedMovie.title %>"
+                                class="movie-image w-full"
+                                onerror="this.onerror=null; this.src='/placeholder.jpg';"
+                            >
+                            <div class="movie-info">
+                                <h3 class="font-bold text-sm mb-2 line-clamp-2 text-white">
+                                    <%= relatedMovie.title %>
+                                </h3>
+                                <% if (relatedMovie.genres && relatedMovie.genres.length > 0) { %>
+                                <div class="flex flex-wrap gap-1.5">
+                                    <% relatedMovie.genres.slice(0, 2).forEach(genre => { %>
+                                    <span class="px-2 py-0.5 bg-red-600/80 backdrop-blur-sm text-xs rounded-full font-medium"><%= genre %></span>
+                                    <% }); %>
+                                </div>
+                                <% } %>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <h3 class="font-semibold text-sm mb-2 line-clamp-2 group-hover:text-red-500 transition-colors">
+                                <%= relatedMovie.title %>
+                            </h3>
+                            <% if (relatedMovie.genres && relatedMovie.genres.length > 0) { %>
+                            <div class="flex flex-wrap gap-1.5">
+                                <% relatedMovie.genres.slice(0, 2).forEach(genre => { %>
+                                <span class="px-2 py-0.5 bg-gray-700/50 text-xs rounded-full text-gray-300"><%= genre %></span>
+                                <% }); %>
+                            </div>
+                            <% } %>
+                        </div>
+                    </div>
+                </a>
+                <% }); %>
+            </div>
+        </div>
+        <% } %>
+    </main>
+
+<%- include('partials/footer', { categories, genres }) %>
+
+<script>
+    // Player Configuration
+    const IndStreamPlayerConfigs = {
+        width: 797,
+        height: 453,
+        id: 'IndStreamPlayer',
+        src: '<%= movie.movie_ID %>',
+        tr: false
+    };
+
+    // Function to hide video player section
+    function hideVideoPlayerSection() {
+        const playerSection = document.getElementById('videoPlayerSection');
+        if (playerSection) {
+            playerSection.style.display = 'none';
+        }
+    }
+
+    // Function to check if iframe indicates video is not available
+    function isVideoUnavailable(iframe) {
+        if (!iframe) return false;
+        
+        // Check iframe dimensions - 1x1 indicates video not found
+        const width = parseInt(iframe.getAttribute('width')) || iframe.offsetWidth || 0;
+        const height = parseInt(iframe.getAttribute('height')) || iframe.offsetHeight || 0;
+        
+        // If dimensions are 1x1 or very small, video is not available
+        if (width <= 1 && height <= 1) {
+            return true;
+        }
+        
+        return false;
+    }
+
+    // Function to check if video is available
+    function checkVideoAvailability() {
+        const playerContainer = document.getElementById('IndStreamPlayer');
+        const playerSection = document.getElementById('videoPlayerSection');
+        
+        if (!playerContainer || !playerSection) {
+            return;
+        }
+
+        // Wait a bit for player to potentially load
+        setTimeout(function() {
+            const iframe = playerContainer.querySelector('iframe');
+            const hasContent = playerContainer.innerHTML.trim().length > 0;
+            
+            // Check for error indicators in text content
+            const containerText = playerContainer.textContent.toLowerCase();
+            const hasError = containerText.includes('not found') || 
+                           containerText.includes('error') ||
+                           containerText.includes('404') ||
+                           containerText.includes('unavailable') ||
+                           containerText.includes('not available') ||
+                           containerText.includes('video not found');
+            
+            // Check if iframe exists
+            if (iframe) {
+                // Check if iframe has 1x1 dimensions (video not found indicator)
+                if (isVideoUnavailable(iframe)) {
+                    hideVideoPlayerSection();
+                    return;
+                }
+                
+                const iframeSrc = iframe.getAttribute('src');
+                if (!iframeSrc || iframeSrc === '' || iframeSrc.includes('error') || iframeSrc.includes('404')) {
+                    hideVideoPlayerSection();
+                    return;
+                }
+                
+                // Check iframe load error
+                iframe.onerror = function() {
+                    hideVideoPlayerSection();
+                };
+                
+                // If iframe has valid dimensions, hide loading spinner
+                const width = parseInt(iframe.getAttribute('width')) || iframe.offsetWidth || 0;
+                const height = parseInt(iframe.getAttribute('height')) || iframe.offsetHeight || 0;
+                if (width > 1 && height > 1) {
+                    const loadingElement = document.getElementById('playerLoading');
+                    if (loadingElement) {
+                        loadingElement.classList.add('hidden');
+                    }
+                }
+            } else {
+                // If no iframe and no content, or has error text, hide section
+                if (!hasContent || hasError) {
+                    hideVideoPlayerSection();
+                    return;
+                }
+            }
+        }, 3000);
+    }
+
+    // Monitor for script load errors
+    window.addEventListener('error', function(e) {
+        if (e.target && (e.target.src && e.target.src.includes('allmovieland.link'))) {
+            hideVideoPlayerSection();
+        }
+    }, true);
+
+    // Check when page loads
+    window.addEventListener('load', function() {
+        checkVideoAvailability();
+        
+        // Check again after player script has time to execute
+        setTimeout(checkVideoAvailability, 5000);
+    });
+
+    // Monitor for iframe creation using MutationObserver
+    function observePlayerContainer() {
+        const playerContainer = document.getElementById('IndStreamPlayer');
+        if (!playerContainer) return;
+        
+        const observer = new MutationObserver(function(mutations) {
+            mutations.forEach(function(mutation) {
+                mutation.addedNodes.forEach(function(node) {
+                    if (node.nodeName === 'IFRAME') {
+                        const iframe = node;
+                        
+                        // Check immediately if iframe has 1x1 dimensions
+                        setTimeout(function() {
+                            if (isVideoUnavailable(iframe)) {
+                                hideVideoPlayerSection();
+                            } else {
+                                // If iframe loaded successfully, hide loading spinner
+                                const loadingElement = document.getElementById('playerLoading');
+                                if (loadingElement) {
+                                    loadingElement.classList.add('hidden');
+                                }
+                            }
+                        }, 1000);
+                        
+                        // Monitor iframe load
+                        iframe.addEventListener('load', function() {
+                            setTimeout(function() {
+                                if (isVideoUnavailable(iframe)) {
+                                    hideVideoPlayerSection();
+                                } else {
+                                    const loadingElement = document.getElementById('playerLoading');
+                                    if (loadingElement) {
+                                        loadingElement.classList.add('hidden');
+                                    }
+                                }
+                            }, 1000);
+                        });
+                        
+                        iframe.addEventListener('error', function() {
+                            hideVideoPlayerSection();
+                        });
+                    }
+                });
+            });
+        });
+        
+        observer.observe(playerContainer, {
+            childList: true,
+            subtree: true
+        });
+    }
+
+    // Start observing for iframe creation
+    observePlayerContainer();
+
+    // Fallback: Hide if still empty or has 1x1 iframe after 6 seconds
+    setTimeout(function() {
+        const playerContainer = document.getElementById('IndStreamPlayer');
+        if (playerContainer) {
+            const iframe = playerContainer.querySelector('iframe');
+            
+            if (iframe) {
+                // Check if iframe has 1x1 dimensions
+                if (isVideoUnavailable(iframe)) {
+                    hideVideoPlayerSection();
+                    return;
+                }
+            } else {
+                const hasContent = playerContainer.innerHTML.trim().length > 0;
+                const containerText = playerContainer.textContent.toLowerCase();
+                const hasError = containerText.includes('not found') || 
+                               containerText.includes('error') ||
+                               containerText.includes('404');
+                
+                if (!hasContent || hasError) {
+                    hideVideoPlayerSection();
+                }
+            }
+        }
+    }, 6000);
+</script>
+<script src="//allmovieland.link/player.js?v=401" onerror="hideVideoPlayerSection()"></script>
