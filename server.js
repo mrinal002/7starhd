@@ -4,7 +4,7 @@ const { MongoClient } = require('mongodb');
 require('dotenv').config();
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3003;
 
 // MongoDB connection
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017';
@@ -107,7 +107,7 @@ function normalizeImageUrl(imageUrl) {
     if (!imageUrl) return null;
     
     // If it's already a full URL, return as is
-    if (imageUrl.startsWith('http://') || imageUrl.startsWith('https://')) {
+    if (imageUrl.startsWith('https://') || imageUrl.startsWith('https://')) {
         return imageUrl;
     }
     
@@ -214,7 +214,7 @@ app.get('/', async (req, res) => {
             categories,
             genres,
             title: 'Home',
-            seoTitle: 'MovieHub - Watch & Download Latest Movies in HD | Your Ultimate Movie Destination',
+            seoTitle: 'TorrentFunk - Watch & Download Latest Movies in HD | Your Ultimate Movie Destination',
             seoDescription: 'Watch and download the latest movies in HD quality. Browse thousands of movies by category, genre, and language. Your ultimate destination for free movie streaming and downloads.',
             seoKeywords: 'movies, download movies, watch movies, HD movies, latest movies, movie streaming, free movies, movie downloads',
             ogType: 'website',
@@ -267,7 +267,7 @@ app.get('/category/:categoryName', async (req, res) => {
             categories,
             genres,
             title: categoryName,
-            seoTitle: `${categoryName} Movies - Watch & Download | MovieHub`,
+            seoTitle: `${categoryName} Movies - Watch & Download | TorrentFunk`,
             seoDescription: `Browse and download ${categoryName} movies in HD quality. Watch the latest ${categoryName} movies online for free.`,
             seoKeywords: `${categoryName} movies, ${categoryName} movie download, watch ${categoryName} movies, ${categoryName} films, ${categoryName} movie streaming`,
             ogType: 'website',
@@ -331,7 +331,7 @@ app.get('/search', async (req, res) => {
             categories,
             genres,
             title: 'Search',
-            seoTitle: query ? `Search Results for "${query}" - MovieHub` : 'Search Movies - MovieHub',
+            seoTitle: query ? `Search Results for "${query}" - TorrentFunk` : 'Search Movies - TorrentFunk',
             seoDescription: query ? `Search results for "${query}". Find and watch movies matching your search query.` : 'Search for movies, genres, actors, and more. Find your favorite movies quickly.',
             seoKeywords: query ? `${query}, ${query} movies, search ${query}, ${query} download` : 'search movies, find movies, movie search, browse movies',
             ogType: 'website',
@@ -572,7 +572,7 @@ app.get('/genre/:genreName', async (req, res) => {
             categories,
             genres,
             title: genreName,
-            seoTitle: `${genreName} Movies - Watch & Download | MovieHub`,
+            seoTitle: `${genreName} Movies - Watch & Download | TorrentFunk`,
             seoDescription: `Browse and download ${genreName} movies in HD quality. Watch the latest ${genreName} movies online for free.`,
             seoKeywords: `${genreName} movies, ${genreName} movie download, watch ${genreName} movies, ${genreName} films, ${genreName} movie streaming`,
             ogType: 'website',
@@ -603,7 +603,7 @@ app.get('/language', async (req, res) => {
             categories,
             genres,
             title: 'Languages',
-            seoTitle: 'Browse Movies by Language - MovieHub',
+            seoTitle: 'Browse Movies by Language - TorrentFunk',
             seoDescription: 'Browse and download movies by language. Find movies in Hindi, English, Tamil, Telugu, and more languages.',
             seoKeywords: 'movies by language, language movies, Hindi movies, English movies, Tamil movies, Telugu movies',
             ogType: 'website',
@@ -681,7 +681,7 @@ app.get('/language/:languageSlug', async (req, res) => {
             categories,
             genres,
             title: languageName,
-            seoTitle: `${languageName} Movies - Watch & Download | MovieHub`,
+            seoTitle: `${languageName} Movies - Watch & Download | TorrentFunk`,
             seoDescription: `Browse and download ${languageName} movies in HD quality. Watch the latest ${languageName} movies online for free.`,
             seoKeywords: `${languageName} movies, ${languageName} movie download, watch ${languageName} movies, ${languageName} films, ${languageName} movie streaming`,
             ogType: 'website',
@@ -759,7 +759,7 @@ app.get('/starring/:starringSlug', async (req, res) => {
             categories,
             genres,
             title: starringName,
-            seoTitle: `${starringName} Movies - Watch & Download | MovieHub`,
+            seoTitle: `${starringName} Movies - Watch & Download | TorrentFunk`,
             seoDescription: `Browse and download movies starring ${starringName} in HD quality. Watch the latest ${starringName} movies online for free.`,
             seoKeywords: `${starringName} movies, ${starringName} movie download, watch ${starringName} movies, ${starringName} films, ${starringName} movie streaming`,
             ogType: 'website',
@@ -794,7 +794,7 @@ function cleanCData(content) {
 // Helper function to generate sitemap index
 function generateSitemapIndex(baseUrl, sitemaps) {
     let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
-    xml += '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
+    xml += '<sitemapindex xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">\n';
     
     const currentDate = new Date().toISOString().split('T')[0];
     
@@ -812,9 +812,9 @@ function generateSitemapIndex(baseUrl, sitemaps) {
 // Helper function to generate a sitemap for a list of items
 function generateSitemap(baseUrl, items, urlGenerator, currentDate) {
     let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
-    xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n';
-    xml += '        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"\n';
-    xml += '        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n\n';
+    xml += '<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9"\n';
+    xml += '        xmlns:image="https://www.google.com/schemas/sitemap-image/1.1"\n';
+    xml += '        xmlns:video="https://www.google.com/schemas/sitemap-video/1.1">\n\n';
     
     // Add items to sitemap
     items.forEach(item => {
@@ -828,7 +828,7 @@ function generateSitemap(baseUrl, items, urlGenerator, currentDate) {
 // Sitemap index route
 app.get('/sitemap.xml', async (req, res) => {
     try {
-        const protocol = req.protocol;
+        const protocol = 'https';
         const host = req.get('host');
         const baseUrl = `${protocol}://${host}`;
         
@@ -855,7 +855,7 @@ app.get('/sitemap.xml', async (req, res) => {
 // Pages sitemap (home, search, etc.)
 app.get('/sitemap-pages.xml', async (req, res) => {
     try {
-        const protocol = req.protocol;
+        const protocol = 'https';
         const host = req.get('host');
         const baseUrl = `${protocol}://${host}`;
         const currentDate = new Date().toISOString().split('T')[0];
@@ -890,7 +890,7 @@ app.get('/sitemap-pages.xml', async (req, res) => {
 // Movies sitemap
 app.get('/sitemap-movies.xml', async (req, res) => {
     try {
-        const protocol = req.protocol;
+        const protocol = 'https';
         const host = req.get('host');
         const baseUrl = `${protocol}://${host}`;
         const currentDate = new Date().toISOString().split('T')[0];
@@ -948,7 +948,7 @@ app.get('/sitemap-movies.xml', async (req, res) => {
 // Categories sitemap
 app.get('/sitemap-categories.xml', async (req, res) => {
     try {
-        const protocol = req.protocol;
+        const protocol = 'https';
         const host = req.get('host');
         const baseUrl = `${protocol}://${host}`;
         const currentDate = new Date().toISOString().split('T')[0];
@@ -980,7 +980,7 @@ app.get('/sitemap-categories.xml', async (req, res) => {
 // Genres sitemap
 app.get('/sitemap-genres.xml', async (req, res) => {
     try {
-        const protocol = req.protocol;
+        const protocol = 'https';
         const host = req.get('host');
         const baseUrl = `${protocol}://${host}`;
         const currentDate = new Date().toISOString().split('T')[0];
@@ -1012,7 +1012,7 @@ app.get('/sitemap-genres.xml', async (req, res) => {
 // Languages sitemap
 app.get('/sitemap-languages.xml', async (req, res) => {
     try {
-        const protocol = req.protocol;
+        const protocol = 'https';
         const host = req.get('host');
         const baseUrl = `${protocol}://${host}`;
         const currentDate = new Date().toISOString().split('T')[0];
@@ -1053,7 +1053,7 @@ app.get('/sitemap-languages.xml', async (req, res) => {
 // Starring sitemap
 app.get('/sitemap-starring.xml', async (req, res) => {
     try {
-        const protocol = req.protocol;
+        const protocol = 'https';
         const host = req.get('host');
         const baseUrl = `${protocol}://${host}`;
         const currentDate = new Date().toISOString().split('T')[0];
@@ -1093,7 +1093,7 @@ app.get('/robots.txt', (req, res) => {
 // Start server
 async function startServer() {
     await connectToMongoDB();
-    app.listen(PORT, () => {
+    app.listen(PORT,'127.0.0.1', () => {
         console.log(`🚀 Server running on http://localhost:${PORT}`);
     });
 }
